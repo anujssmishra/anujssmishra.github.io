@@ -1,4 +1,4 @@
-/* Anuj S.S. Mishra: personal site
+/* Anuj S.S Mishra: personal site
    Type: Archivo (variable, weight 400–800, width 100–125%) and IBM Plex Mono (block hashes only).
    Both fonts are self-hosted under the SIL Open Font License (see assets/fonts). */
 
@@ -480,11 +480,14 @@ button { font: inherit; color: inherit; }
 
 .themes {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-  gap: 0 2.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 3rem;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+@media (min-width: 52rem) {
+  .themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .theme { padding: 1.1rem 0 1.75rem; border-top: 1.5px solid var(--ink); }
 .theme h3 { margin: 0 0 0.5rem; font-size: 1.1875rem; font-weight: 680; font-stretch: 110%; line-height: 1.25; }
@@ -592,10 +595,10 @@ button { font: inherit; color: inherit; }
   font-weight: 680;
   font-stretch: 110%;
 }
-.bg-list { margin: 0; padding: 0; list-style: none; }
-.bg-list li { padding-block: 0.7rem; border-bottom: 1px solid var(--rule); }
-.bg-list .k { display: block; font-weight: 600; line-height: 1.35; }
-.bg-list .v { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+.bg-list { margin: 0; padding: 0; }
+.bg-list > div { padding-block: 0.7rem; border-bottom: 1px solid var(--rule); }
+.bg-list dt { font-weight: 600; line-height: 1.35; }
+.bg-list dd { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
 
 /* Contact */
 

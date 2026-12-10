@@ -1,6 +1,6 @@
 # anujssmishra.github.io
 
-Personal academic website of Anuj S.S. Mishra, Ph.D. scholar in Information Technology & Systems at IIM Lucknow.
+Personal academic website of Anuj S.S Mishra, Ph.D. scholar in Information Technology & Systems at IIM Lucknow.
 Live at **https://anujssmishra.myfanverse.in** (GitHub Pages, custom domain set in `CNAME`).
 
 It is a single static page with no build step: plain HTML, one stylesheet and one small script.
@@ -13,10 +13,12 @@ It is a single static page with no build step: plain HTML, one stylesheet and on
 | `assets/css/site.css` | Styles, colours (light and dark), layout |
 | `assets/js/site.js` | Theme toggle, mobile menu, copy buttons, and the papers-and-talks chain in the header area |
 | `assets/fonts/` | Self-hosted Archivo and IBM Plex Mono (SIL Open Font License) |
-| `assets/img/` | Portrait crops and the social-sharing image (`og.jpg`) |
-| `CV-PhD-ANUJ-SS-MISHRA.pdf` | The CV that every "CV" link opens. Replace this file to update it; keep the name |
-| `photo.jpeg` | An earlier full-size photo, no longer shown on the page. The current portrait (Dec 2026) is a background-blurred head-and-shoulders crop, kept in the original photo's orientation; its uncropped original is not published |
+| `assets/img/` | Portrait crops (a background-blurred head-and-shoulders crop, Dec 2026) and the social-sharing image (`og.jpg`) |
+| `CV-PhD-ANUJ-SS-MISHRA.pdf` | The CV that every "CV" link opens: a two-page CV built from this page's content. Replace this file to update it; keep the name |
+| `.github/workflows/uptime.yml` | A daily check that the site is up. If it is down, it opens a "Website is down" issue, which GitHub emails to you, and it closes that issue when the site is back. It can also be run by hand from the Actions tab |
 | `404.html`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Site plumbing |
+
+The `google-site-verification` tag in the `<head>` of `index.html` keeps the site verified in Google Search Console. Leave it in place.
 
 ## Common updates
 
@@ -32,10 +34,12 @@ It is a single static page with no build step: plain HTML, one stylesheet and on
 
 The fingerprints on the blocks are computed in the browser from the entry's text, so nothing else needs editing. If you add a pending entry, add a sentence to the chain note (`.chain-note`) saying what dashed blocks mean. When the talk has happened, remove `data-state="pending"`, change the status text and dot (`dot--pending` to `dot--done`), and remove that sentence.
 
+Then link the new entry from the matching theme under "Research" (Blockchain systems, Digital public infrastructure, Cyber risk, Artificial intelligence) by adding it to that theme's "Related work" line.
+
 **Authors.** Each entry has an author line under its title, with your name in bold:
 
 ```html
-<p class="entry-authors"><strong>Anuj S.S. Mishra</strong>, Arunabha Mukhopadhyay</p>
+<p class="entry-authors"><strong>Anuj S.S Mishra</strong>, Arunabha Mukhopadhyay</p>
 ```
 
 **Change a status** (for example "Conditionally accepted" to "Accepted"): edit the `entry-status` paragraph of that entry.

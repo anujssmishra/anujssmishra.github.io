@@ -1,4 +1,4 @@
-/* Anuj S.S. Mishra: site behaviour
+/* Anuj S.S Mishra: site behaviour
    - light/dark theme toggle (remembers the choice in this browser)
    - mobile menu, header rule on scroll, current-section highlighting
    - "Copy citation" / "Copy email" buttons

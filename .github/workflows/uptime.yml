@@ -1,0 +1,85 @@
+# Daily check that the website is up.
+# If it is down, this opens a "Website is down" issue (GitHub emails the repository owner)
+# and marks the run as failed. When the site is back, it closes the issue.
+# Run it by hand from the Actions tab: "Uptime check" > "Run workflow".
+
+name: Uptime check
+
+on:
+  schedule:
+    - cron: "23 2 * * *" # every day at 02:23 UTC (07:53 in India)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: write # lets the last step keep this schedule from being paused
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE: https://anujssmishra.myfanverse.in/
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Load the homepage (up to 3 tries)
+        id: probe
+        run: |
+          ok=false
+          code=000
+          for i in 1 2 3; do
+            code=$(curl -sS -L --max-time 30 -o page.html -w '%{http_code}' "$SITE" || true)
+            if [ "$code" = "200" ] && grep -q 'id="name"' page.html; then
+              ok=true
+              break
+            fi
+            echo "Try $i: HTTP ${code:-000}, page content not as expected"
+            if [ "$i" -lt 3 ]; then sleep 60; fi
+          done
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+          echo "code=${code:-000}" >> "$GITHUB_OUTPUT"
+          echo "Site up: $ok (HTTP ${code:-000})"
+
+      - name: Open an issue if the site is down
+        if: steps.probe.outputs.ok != 'true'
+        env:
+          CODE: ${{ steps.probe.outputs.code }}
+        run: |
+          now=$(date -u '+%Y-%m-%d %H:%M UTC')
+          gh label create site-down --color B60205 --description "The daily uptime check found the website down" 2>/dev/null || true
+          open=$(gh issue list --label site-down --state open --json number --jq '.[0].number')
+          if [ -z "$open" ]; then
+            body=$(printf '%s\n' \
+              "@${GITHUB_REPOSITORY_OWNER} the daily check could not load $SITE on $now (HTTP $CODE, 3 tries)." \
+              "" \
+              "Things to check:" \
+              "1. Hostinger DNS for myfanverse.in: the CNAME record \`anujssmishra\` must point to \`anujssmishra.github.io\`. Hostinger's automatic CDN replaced it once before." \
+              "2. This repository's Settings > Pages: custom domain \`anujssmishra.myfanverse.in\`, with HTTPS enforced." \
+              "3. https://www.githubstatus.com for a GitHub Pages outage." \
+              "" \
+              "This issue closes itself when the site is back.")
+            gh issue create --title "Website is down" --label site-down --body "$body"
+          else
+            gh issue comment "$open" --body "Still down on $now (HTTP $CODE)."
+          fi
+          exit 1
+
+      - name: Close the issue when the site is back
+        if: steps.probe.outputs.ok == 'true'
+        run: |
+          now=$(date -u '+%Y-%m-%d %H:%M UTC')
+          for n in $(gh issue list --label site-down --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "The site is back up ($now)."
+          done
+
+      # GitHub pauses scheduled workflows in a repository with no activity for 60 days.
+      # Re-enabling the workflow through the API on every run keeps the daily check running.
+      - name: Keep the daily schedule active
+        if: always()
+        run: gh api -X PUT "repos/$GH_REPO/actions/workflows/uptime.yml/enable" || echo "Could not refresh the schedule; it still runs until GitHub pauses it."
