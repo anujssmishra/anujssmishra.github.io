@@ -15,7 +15,7 @@ It is a single static page with no build step: plain HTML, one stylesheet and on
 | `assets/fonts/` | Self-hosted Archivo and IBM Plex Mono (SIL Open Font License) |
 | `assets/img/` | Portrait crops and the social-sharing image (`og.jpg`) |
 | `CV-PhD-ANUJ-SS-MISHRA.pdf` | The CV that every "CV" link opens. Replace this file to update it; keep the name |
-| `photo.jpeg` | An earlier full-size photo, no longer shown on the page. The current portrait (Dec 2026) is a background-blurred head-and-shoulders crop; its uncropped original is not published |
+| `photo.jpeg` | An earlier full-size photo, no longer shown on the page. The current portrait (Dec 2026) is a background-blurred head-and-shoulders crop, kept in the original photo's orientation; its uncropped original is not published |
 | `404.html`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Site plumbing |
 
 ## Common updates
