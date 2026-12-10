@@ -34,7 +34,7 @@ The `google-site-verification` tag in the `<head>` of `index.html` keeps the sit
 
 The fingerprints on the blocks are computed in the browser from the entry's text, so nothing else needs editing. If you add a pending entry, add a sentence to the chain note (`.chain-note`) saying what dashed blocks mean. When the talk has happened, remove `data-state="pending"`, change the status text and dot (`dot--pending` to `dot--done`), and remove that sentence.
 
-Then link the new entry from the matching theme under "Research" (Blockchain systems, Digital public infrastructure, Cyber risk, Artificial intelligence) by adding it to that theme's "Related work" line.
+Then link the new entry from the matching theme under "Research" (Artificial intelligence, Blockchain systems, Digital public infrastructure, Cyber risk) by adding it to that theme's "Related work" line.
 
 **Authors.** Each entry has an author line under its title, with your name in bold:
 
