@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When a bank's AI agent can act, who can stop it? · Anuj S.S Mishra</title>
+  <meta name="description" content="What the RBI's Guidance on Regulatory Principles for Model Risk Management (3 December 2026) asks of AI agents in banks, and a five-question check for any agent.">
+  <meta name="author" content="Anuj S.S Mishra">
+  <link rel="canonical" href="https://anujssmishra.myfanverse.in/notes/2026-12-rbi-ai-agents.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="When a bank's AI agent can act, who can stop it?">
+  <meta property="og:description" content="What the RBI's new model-risk guidance asks of AI agents, and a five-question check for any agent.">
+  <meta property="og:url" content="https://anujssmishra.myfanverse.in/notes/2026-12-rbi-ai-agents.html">
+  <meta property="og:image" content="https://anujssmishra.myfanverse.in/assets/img/og.jpg">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <style>
+    .note{max-width:44rem}
+    .note p,.note li{font-size:1.0625rem;line-height:1.65}
+    .note h2{font-size:1.25rem;margin:2.25rem 0 .5rem}
+    .note ol,.note ul{padding-left:1.25rem}
+    .note li{margin:.35rem 0}
+    .note .meta{color:var(--muted);margin-top:.5rem}
+    .note .take{border-left:3px solid var(--accent);padding-left:1rem}
+    .back{display:inline-block;margin-bottom:2rem}
+  </style>
+</head>
+<body>
+  <main id="main">
+    <section class="section section--last">
+      <div class="wrap note">
+        <a class="back" href="../#notes">← Anuj S.S Mishra · Notes</a>
+        <h1 class="section-title">When a bank's AI agent can act, who can stop it?</h1>
+        <p class="meta">Problem → Fix · AI, risk and trust · 14 December 2026</p>
+
+        <h2>The problem</h2>
+        <p>Banks are moving from AI that answers questions to AI agents that act: they call tools, read and move data, and start workflows. An agent with broad access is a new way in for attackers, through tricks such as prompt injection. It is also a new gap in accountability: when an agent does something nobody asked for, who noticed, and who could have stopped it?</p>
+
+        <h2>What changed</h2>
+        <p>On 3 December 2026 the Reserve Bank of India issued its <a href="https://rbi.org.in/scripts/Bs_viewcontent.aspx?Id=5240">Guidance on Regulatory Principles for Model Risk Management, 2026</a>. It covers generative and agentic AI by name. For agents, it asks for:</p>
+        <ul>
+          <li>a defined scope of use, limits on actions, least-privilege access, end-to-end traceability and periodic access reviews for agents that use tools, plus extra controls against prompt injection and data poisoning (para 54);</li>
+          <li>override, suspension and deactivation mechanisms, including kill-switch arrangements, that are actually tested (paras 50 and 56);</li>
+          <li>people overseeing the model who have the expertise and the authority to challenge, override or escalate its outputs (para 58);</li>
+          <li>customer-facing AI that says it is AI, states its limits and lets the customer ask for a human (para 55).</li>
+        </ul>
+        <p>It is guidance, not binding directions, and it gives no effective date. Where it conflicts with RBI Directions, the Directions prevail (para 5).</p>
+
+        <h2>Who bears the loss</h2>
+        <p>The regulated entity stays accountable for every model it uses, whether built in-house or bought from a vendor (para 3). In practice the customer feels a bad agent action first: a wrong block, a wrong payment, a leaked record.</p>
+
+        <h2>The fix: five questions for any AI agent</h2>
+        <ol>
+          <li><strong>What can it touch?</strong> List every tool, system and dataset it can reach. Remove what it does not need.</li>
+          <li><strong>What may it do, and how much?</strong> Set hard limits on actions and amounts, not just instructions in a prompt.</li>
+          <li><strong>Can you trace every action?</strong> From the request, through each tool call, to the result.</li>
+          <li><strong>Who can stop it, and when did you last test the stop?</strong> A kill switch that has never been pulled is a plan, not a control.</li>
+          <li><strong>Does the customer know it is AI, and can they reach a human?</strong></li>
+        </ol>
+        <p class="take"><strong>My take:</strong> the kill switch is the easiest control to write down and the hardest to test. That is where I would look first.</p>
+
+        <h2>What I am doing next</h2>
+        <p>In October 2026 I built and demonstrated an AI-agent workflow in n8n for a class at IIM Lucknow. Next I will run these five questions against that agent and publish what passed and what did not.</p>
+
+        <h2>One thing you can do today</h2>
+        <p>If your team runs an AI agent, ask who can switch it off, and when that was last tested.</p>
+
+        <p class="meta">Source: Reserve Bank of India, Guidance on Regulatory Principles for Model Risk Management, 2026 (DoR.ORG.REC.271/26-01-001/2026-27), 3 December 2026. Views are personal.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
