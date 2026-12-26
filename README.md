@@ -16,6 +16,7 @@ It is a single static page with no build step: plain HTML, one stylesheet and on
 | `assets/img/` | Portrait crops (a background-blurred head-and-shoulders crop, Dec 2026) and the social-sharing image (`og.jpg`) |
 | `CV-PhD-ANUJ-SS-MISHRA.pdf` | The CV that every "CV" link opens: a two-page CV built from this page's content. Replace this file to update it; keep the name |
 | `.github/workflows/uptime.yml` | A daily check that the site is up. If it is down, it opens a "Website is down" issue, which GitHub emails to you, and it closes that issue when the site is back. It can also be run by hand from the Actions tab |
+| `travel-map/` | The travel map maker at `/travel-map/`: a page where anyone can turn their trips into an animated map and save it as a video. It has its own styles, scripts and pictures, uses nothing from the rest of the site, and no other page links to it. To remove it, delete this folder |
 | `404.html`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Site plumbing |
 
 The `google-site-verification` tag in the `<head>` of `index.html` keeps the site verified in Google Search Console. Leave it in place.
