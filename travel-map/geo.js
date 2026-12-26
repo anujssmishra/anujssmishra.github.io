@@ -29,6 +29,7 @@ export const vec = (lat, lon) => {
 export const latlon = v => { const n = unit(v); return [Math.asin(clamp(n[2], -1, 1)) / RAD, Math.atan2(n[1], n[0]) / RAD]; };
 export const frame = U => { const E = unit(cross([0, 0, 1], U)); return [E, cross(U, E)]; };        // east, north
 export const kmBetween = (A, B) => 2 * KM * Math.asin(clamp(dist(A, B) / 2, 0, 1));
+export const samePlace = (a, b) => !!a && !!b && a.cc === b.cc && Math.hypot(a.lat - b.lat, (a.lon - b.lon) * Math.cos(a.lat * RAD)) < .018;      // one city under two names: Bombay and Mumbai, Delhi and New Delhi
 export const wrap = d => ((d + 180) % 360 + 360) % 360 - 180;
 
 export class Cam {

@@ -10,6 +10,7 @@ Beijing,22,CN,39.907,116.397
 Karachi,05,PK,24.861,67.01
 Tianjin,28,CN,39.142,117.177
 Guangzhou,30,CN,23.117,113.25
+Dilli,07,IN,28.652,77.231
 Delhi,07,IN,28.652,77.231
 Moscow,48,RU,55.752,37.616
 Shenzhen,30,CN,22.546,114.068
@@ -453,6 +454,7 @@ Kaifeng,09,CN,34.799,114.307
 Abu Ghurayb,07,IQ,33.306,44.185
 Qom,39,IR,34.64,50.876
 Bishkek,01,KG,42.87,74.59
+Gauhati,03,IN,26.184,91.746
 Guwahati,03,IN,26.184,91.746
 Aba,45,NG,5.107,7.367
 Pingdingshan,09,CN,33.738,113.301
@@ -2534,6 +2536,7 @@ Hitachi,14,JP,36.6,140.65
 Antsirabe,12,MG,-19.866,47.033
 Zawiya,68,LY,32.752,12.728
 Madiun,08,ID,-7.63,111.524
+Hardwar,39,IN,29.948,78.16
 Haridwar,39,IN,29.948,78.16
 Leganés,29,ES,40.327,-3.764
 Ad-Damazin,42,SD,11.789,34.359
@@ -2713,6 +2716,7 @@ Obihiro,12,JP,42.917,143.204
 Ube,45,JP,33.943,131.251
 Kramators’k,05,UA,48.723,37.556
 Petrivka,05,UA,48.724,37.558
+Simla,11,IN,31.104,77.167
 Shimla,11,IN,31.104,77.167
 Croydon,ENG,GB,51.383,-0.1
 Myeik,12,MM,12.44,98.6
@@ -7236,6 +7240,7 @@ Folkestone,ENG,GB,51.082,1.167
 Krishnagiri,25,IN,12.519,78.214
 Plauen,13,DE,50.497,12.138
 Kovel,24,UA,51.215,24.709
+Hrishikesh,39,IN,30.108,78.293
 Rishikesh,39,IN,30.108,78.293
 Kungur,90,RU,57.437,56.959
 Goyerkata,28,IN,26.7,89.026
@@ -12353,6 +12358,7 @@ Yeoju,13,KR,37.296,127.634
 Vaulx-en-Velin,84,FR,45.787,4.925
 Kew Gardens Hills,NY,US,40.73,-73.823
 Ladakh,41,IN,34.165,77.584
+Leh Ladakh,41,IN,34.165,77.584
 Leh,41,IN,34.165,77.584
 Leighton Buzzard,ENG,GB,51.917,-0.658
 Ono,06,JP,35.981,136.487
@@ -12995,6 +13001,7 @@ Sambir,15,UA,49.518,23.198
 El Aïoun,02,MA,34.583,-2.506
 Hot Springs National Park,AR,US,34.532,-93.064
 Buddh Gaya,34,IN,24.698,84.987
+Bodhgaya,34,IN,24.698,84.987
 Bodh Gaya,34,IN,24.698,84.987
 Luebo,18,CD,-5.352,21.422
 Praya,17,ID,-8.705,116.27

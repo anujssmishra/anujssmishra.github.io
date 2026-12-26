@@ -1,6 +1,6 @@
 // The satellite globe. One WebGL shader draws the whole Earth; around each scene, sharper "patches" of imagery
 // with crisp coasts, lakes and rivers are laid over the flat world picture.
-import { W, H, KM, RAD, clamp, dot } from "./geo.js";
+import { W, H, KM, RAD, clamp, dot } from "./geo.js?v=4f7ebd4d";
 
 const VERT = `#version 300 es
 in vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`;
@@ -164,6 +164,8 @@ export class Globe {
   }
   forget(keep) { for (const [id, p] of this.patches) if (!keep.has(p)) { if (p.tex) this.gl.deleteTexture(p.tex); this.patches.delete(id); } }
 
+  gone() { return !!this.lost || this.gl.isContextLost(); }                       // a phone may take the graphics away for a moment
+  async awake(most = 20000) { for (let t = 0; this.gone(); t += 100) { if (t > most) throw new Error("the graphics card was taken away"); await new Promise(r => setTimeout(r, 100)); } }
   // ---- drawing ----
   draw(cam, w, h, night, patches) {
     const gl = this.gl, cv = this.canvas; if (this.lost) return cv; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
