@@ -1,5 +1,5 @@
 // Little solid models of a plane, train, bus, car and ferry. x is forward (length 1), y is left, z is up.
-import { add, cross, dot, mul, unit } from "./geo.js";
+import { add, cross, dot, mul, unit } from "./geo.js?v=4f7ebd4d";
 
 const WHITE = [.97, .98, 1], GLASS = [.13, .17, .25], TAU = 2 * Math.PI;
 const flip = (p, s) => s < 0 ? p : p.slice().reverse();

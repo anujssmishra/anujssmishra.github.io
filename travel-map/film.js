@@ -1,6 +1,6 @@
 // Turns a list of trips into a film: groups the trips into scenes, moves the camera, times everything, and draws any moment of it.
-import { W, H, KM, Cam, vec, latlon, frame, unit, add, mul, dot, cross, dist, kmBetween, wrap, clamp, lerp, ease, soft, smooth5, pop, interp } from "./geo.js";
-import { model, drawModel, drawShadow } from "./models.js";
+import { W, H, KM, Cam, vec, latlon, frame, unit, add, mul, dot, cross, dist, kmBetween, samePlace, wrap, clamp, lerp, ease, soft, smooth5, pop, interp } from "./geo.js?v=4f7ebd4d";
+import { model, drawModel, drawShadow } from "./models.js?v=4f7ebd4d";
 
 export const FPS = 30;
 export const PAL = [[1, .43, .36], [1, .77, .27], [.24, .86, .80], [.70, .90, .36], [.98, .48, .78], [.38, .72, 1], [.73, .58, 1], [1, .60, .27]];
@@ -9,7 +9,6 @@ const BOX = [140, 565, 940, 1490], T0 = 2.75, GOLD = PAL[1], MINW = 58;
 const above = (lat, km) => { const m = l => Math.asinh(Math.tan(l * Math.PI / 180)), s = m(clamp(lat, -76, 76)); let c = lat; for (let i = 0; i < 6; i++) c = Math.atan(Math.sinh(s + .41 * km / 6371 / Math.cos(clamp(c, -76, 76) * Math.PI / 180))) * 180 / Math.PI; return clamp(c, -76, 76); };      // centre of a square of map whose sharp part starts at this latitude
 const tilt = w => interp(w, [430, 900, 1500, 3500, 8000], [48, 45, 41, 30, 10]);
 const rgba = (c, a) => `rgba(${c.map(v => Math.round(v * 255)).join()},${a})`;
-export const keyOf = p => `${p.name}|${(+p.lat).toFixed(2)}|${(+p.lon).toFixed(2)}`;
 const seeded = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const whole = v => Math.round(v).toLocaleString("en-US");
 
@@ -27,6 +26,7 @@ function text(c, t, x, y, size, { wt = 700, col = [1, 1, 1], a = 1, al = "c", tr
   c.fillStyle = rgba(col, a); run(0, 0); return w;
 }
 const round = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+const short = n => { if (wide(n, 38) <= 560) return n; while (n && wide(n + "…", 38) > 560) n = n.slice(0, -1); return n.replace(/[\s,(/-]+$/, "") + "…"; };      // a very long name is cut so its label stays in the picture
 const pillW = (name, small) => { const s = small ? 29 : 38; return s + s * .68 * 4 / 3 + s * .36 + wide(name, s); }, pillH = small => (small ? 29 : 38) * 1.62;
 const overlap = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
 
@@ -41,7 +41,7 @@ export class Film {
   // trip: { title: [line, line], unit: "km" | "mi", pace, start: place, stops: [{ place, by, when, km }] }   place: { name, cc, lat, lon }
   constructor(trip) {
     this.title = trip.title; this.unit = trip.unit === "mi" ? "mi" : "km"; this.u = this.unit === "mi" ? .621371 : 1; this.pace = trip.pace || 1;
-    this.places = new Map(); const reg = p => { const id = keyOf(p); if (!this.places.has(id)) this.places.set(id, { ...p, id, V: vec(+p.lat, +p.lon), n: 0, i: this.places.size }); return this.places.get(id); };
+    this.places = new Map(); const reg = p => { for (const q of this.places.values()) if (samePlace(p, q)) return q; const id = "p" + this.places.size, q = { ...p, name: short(p.name), id, V: vec(+p.lat, +p.lon), n: 0, i: this.places.size }; this.places.set(id, q); return q; };
     let cur = this.home = reg(trip.start); this.legs = []; const used = {}, seen = new Set([cur.id]);
     for (const [stop, q] of trip.stops.entries()) {
       const to = reg(q.place), by = LONGER[q.by] ? q.by : "flight"; if (to.id === cur.id || dist(to.V, cur.V) < 2e-5) continue;
