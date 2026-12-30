@@ -249,7 +249,7 @@ body {
   .doors { --gap: clamp(1.25rem, 3vw, 3rem); --h: min(clamp(11rem, 51svh, 36rem), calc(var(--column) * 1.5)); --lower: 0rem; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); padding-top: .6rem; }
   .label { padding: 1rem 0 1.5rem; }
   .doors .label b { font-size: clamp(.95rem, 1.75vw, 1.25rem); }
-  .doors .label span { font-size: clamp(.875rem, 1.35vw, 1rem); }
+  .doors .label span { font-size: clamp(.875rem, 1.35vw, 1rem); text-wrap: pretty; }
   .hole { border-width: 9px 9px 0; }
   .door--plane .hole { border-width: 8px; }
   .frame::after { height: 6.5rem; }
