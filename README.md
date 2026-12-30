@@ -16,6 +16,7 @@ The front page is a wall with a door for each part of the site; the research por
 | `assets/js/site.js` | The portfolio's theme toggle, mobile menu, copy buttons, and the papers-and-talks chain in the header area |
 | `assets/fonts/` | Self-hosted Archivo and IBM Plex Mono (SIL Open Font License) |
 | `assets/img/` | Portrait crops (a background-blurred head-and-shoulders crop, Dec 2026), the pictures behind the doors (`door-portrait.webp`, `door-earth.webp`), and the social-sharing images (`og-doors.jpg` for the front page, `og.jpg` for the portfolio) |
+| `assets/video/` | The videos in the notes. Each one is three files with the note's name: the video (`.mp4`), its still picture (`.jpg`) and its captions (`.vtt`) |
 | `CV-PhD-ANUJ-SS-MISHRA.pdf` | The CV that every "CV" link opens: a two-page CV built from the portfolio's content. Replace this file to update it; keep the name |
 | `.github/workflows/uptime.yml` | A daily check that the site is up. If it is down, it opens a "Website is down" issue, which GitHub emails to you, and it closes that issue when the site is back. It can also be run by hand from the Actions tab |
 | `travel-map/` | The travel map maker at `/travel-map/`: a page where anyone can turn their trips into an animated map and save it as a video. It has its own styles, scripts and pictures, and uses nothing from the rest of the site. The front page has a door to it. To remove it, delete this folder and its door |
