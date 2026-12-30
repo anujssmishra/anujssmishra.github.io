@@ -1,0 +1,77 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:03.480
+When a bank’s AI agent
+can act, who can stop it?
+
+00:00:03.620 --> 00:00:07.800
+Banks are moving from AI that
+answers, to AI agents that act.
+
+00:00:07.820 --> 00:00:11.285
+An agent with broad access is
+a new way in for attackers.
+
+00:00:11.420 --> 00:00:13.875
+And the customer feels a bad action first:
+
+00:00:13.895 --> 00:00:16.840
+a wrong block, a wrong
+payment, a leaked record.
+
+00:00:16.860 --> 00:00:22.140
+On 3 December, the RBI issued guidance
+that covers agentic AI by name.
+
+00:00:22.160 --> 00:00:23.440
+It is not binding.
+
+00:00:23.460 --> 00:00:26.700
+But the bank stays accountable
+for every model it uses.
+
+00:00:26.760 --> 00:00:29.440
+So, five questions for any AI agent.
+
+00:00:29.460 --> 00:00:30.970
+One. What can it touch?
+
+00:00:31.860 --> 00:00:33.945
+Two. What may it do, and how much?
+
+00:00:34.860 --> 00:00:37.040
+Three. Can you trace every action?
+
+00:00:37.860 --> 00:00:41.290
+Four. Who can stop it, and when
+did you last test the stop?
+
+00:00:41.460 --> 00:00:43.780
+Five. Does the customer know it is AI?
+
+00:00:43.800 --> 00:00:45.400
+This voice is, by the way.
+
+00:00:45.420 --> 00:00:47.075
+And can they reach a human?
+
+00:00:47.500 --> 00:00:51.590
+Anuj’s take: the kill switch is
+the easiest control to write down,
+
+00:00:51.610 --> 00:00:53.000
+and the hardest to test.
+
+00:00:53.020 --> 00:00:56.430
+One that has never been pulled
+is a plan, not a control.
+
+00:00:56.750 --> 00:00:57.950
+[The switch is pulled. The music stops.]
+
+00:00:58.020 --> 00:01:00.235
+If your team runs an AI agent,
+
+00:01:00.255 --> 00:01:03.470
+ask who can switch it off, and
+when that was last tested.
