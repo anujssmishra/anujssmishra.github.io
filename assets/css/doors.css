@@ -1,0 +1,254 @@
+/* Anuj S.S Mishra: the front page, a wall with a door for each part of the site.
+   Same colours and typeface as the portfolio (site.css). A door is one <li> in index.html; see the README to add one. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-var-latin.woff2") format("woff2-variations"), url("../fonts/archivo-var-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-stretch: 100% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Day and night ---------- */
+
+:root {
+  color-scheme: light;
+  --wall: #f1f4f2;
+  --floor: #dfe8e3;
+  --ink: #16201c;
+  --muted: #4d5a54;
+  --line: #16201c;
+  --rule-strong: #a3b3aa;
+  --accent: #0c5a47;
+  --trim: #ffffff;
+  --trim-edge: #a9b8b0;
+  --spill: rgba(255, 255, 255, .85);
+  --dusk: 1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --wall: #0e1513;
+    --floor: #17211d;
+    --ink: #e4ece8;
+    --muted: #a9b9b1;
+    --line: #60756b;
+    --rule-strong: #43554d;
+    --accent: #7fd0b6;
+    --trim: #26332e;
+    --trim-edge: #050907;
+    --spill: rgba(255, 214, 140, .22);
+    --dusk: .72;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --wall: #0e1513;
+  --floor: #17211d;
+  --ink: #e4ece8;
+  --muted: #a9b9b1;
+  --line: #60756b;
+  --rule-strong: #43554d;
+  --accent: #7fd0b6;
+  --trim: #26332e;
+  --trim-edge: #050907;
+  --spill: rgba(255, 214, 140, .22);
+  --dusk: .72;
+}
+
+/* ---------- Page ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--wall); }
+body {
+  --gutter: clamp(1rem, 4.4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  overflow-x: hidden;
+  overflow-x: clip;
+  background: var(--wall);
+  color: var(--ink);
+  font-family: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+
+.sign {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .5rem 1rem;
+  align-items: start;
+  padding: clamp(.9rem, 3svh, 2.75rem) var(--gutter) clamp(.5rem, 2.4svh, 2.25rem);
+}
+.name {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: clamp(1.25rem, 8.35vw, 4.75rem);
+  font-weight: 760;
+  font-stretch: 125%;
+  line-height: .98;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.about { max-width: 38ch; margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.38; text-wrap: balance; }
+
+/* the light switch: day or night, remembered for the whole site */
+.switch {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0 -.5rem 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.switch svg { display: block; width: 1.75rem; height: 2.75rem; margin: 0 auto; overflow: visible; }
+.switch .plate { fill: var(--trim); stroke: var(--trim-edge); }
+.switch .up { fill: var(--trim); }
+.switch .down { fill: var(--rule-strong); }
+.switch .rocker { fill: none; stroke: var(--trim-edge); }
+.switch .mark { stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+:root[data-theme="dark"] .switch .rock { transform: rotate(180deg); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .switch .rock { transform: rotate(180deg); } }
+.switch .rock { transform-origin: 14px 22px; }
+
+/* ---------- Wall, floor and doors ---------- */
+
+.doors {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  --h: clamp(9.75rem, 25.5svh, 20rem);
+  --gap: clamp(1rem, 5vw, 2rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: .6rem var(--gutter) 0;
+  list-style: none;
+  column-gap: var(--gap);
+}
+.doors li { position: relative; }
+.doors li::before {                                  /* the floor, from edge to edge of the page */
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: var(--h) calc(var(--gutter) * -1) 0;
+  border-top: 2px solid var(--line);
+  background: var(--floor);
+}
+.doors li:nth-child(odd)::before { right: calc(var(--gap) * -1); }
+.doors li + li + li { padding-top: clamp(1.1rem, 3.6svh, 2.5rem); }
+.doors li + li + li::before { top: calc(var(--h) + clamp(1.1rem, 3.6svh, 2.5rem)); }
+
+.door { position: relative; display: block; height: 100%; color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.label { position: relative; display: block; padding: .7rem 0 1.1rem; }
+.label b { display: block; font-size: clamp(.95rem, 4.3vw, 1.0625rem); font-weight: 720; font-stretch: 112%; line-height: 1.2; letter-spacing: -.01em; }
+.label span { display: block; max-width: 24ch; margin-top: .2rem; color: var(--muted); font-size: .875rem; line-height: 1.32; text-wrap: pretty; }
+.door:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+
+.frame { position: relative; display: block; width: calc(var(--h) * .575); height: var(--h); perspective: 34rem; }
+.hole {                                              /* the doorway: what is behind, and the door that covers it */
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: solid var(--trim);
+  border-width: 6px 6px 0;
+  box-shadow: 0 0 0 1px var(--trim-edge);
+  background: #1b2421;
+}
+.room, .leaf { position: absolute; inset: 0; display: block; }
+.leaf { right: -1px; }
+.room img, .room svg, .leaf svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.room::after { content: ""; position: absolute; inset: 0; box-shadow: inset 9px 0 12px -7px rgba(0, 0, 0, .55), inset 0 9px 12px -7px rgba(0, 0, 0, .45); }
+.leaf { transform-origin: 0 50%; transform: perspective(34rem) rotateY(var(--rest, 0deg)); transition: transform .5s cubic-bezier(.3, .7, .25, 1); filter: brightness(var(--dusk)); }
+.leaf::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .05), rgba(0, 0, 0, .5)); opacity: 0; transition: opacity .5s; pointer-events: none; }
+
+.door:hover .leaf, .door:focus-visible .leaf { transform: perspective(34rem) rotateY(var(--ajar, 46deg)); }
+.door:hover .leaf::after, .door:focus-visible .leaf::after { opacity: .7; }
+.door.is-open .leaf { transform: perspective(34rem) rotateY(86deg); }
+.door.is-open .leaf::after { opacity: 1; }
+
+/* the light a door lets out onto the floor */
+.frame::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 100%;
+  left: 0;
+  width: 170%;
+  height: 4.6rem;
+  margin-top: 2px;
+  background: linear-gradient(var(--spill), transparent);
+  clip-path: polygon(var(--from, 100%) 0, 58% 0, 100% 100%, var(--to, 100%) 100%);
+  opacity: 0;
+  transition: opacity .4s;
+}
+.door:hover .frame::after, .door:focus-visible .frame::after, .door.is-open .frame::after { opacity: 1; --from: 22%; --to: 32%; }
+
+.door--panel { --door: #eeae2d; }
+
+/* the portfolio is the door that stands open */
+.door--office { --rest: 55deg; --ajar: 70deg; }
+.door--office .leaf::after { opacity: .75; }
+.door--office .frame::after { opacity: 1; --from: 27%; --to: 42%; }
+
+/* an aircraft door slides up into the ceiling */
+.door--plane .hole { border-color: #b9c3cd; border-width: 5px; border-radius: 17% / 9.7%; }
+.door--plane .leaf { transform: none; }
+.door--plane .leaf::after { display: none; }
+.door--plane:hover .leaf, .door--plane:focus-visible .leaf { transform: translateY(-46%); }
+.door--plane.is-open .leaf { transform: translateY(-101%); }
+
+.door--cafe .hole { border-color: #521c18; }
+.awning { position: absolute; z-index: 1; top: -3%; left: -13%; width: 126%; height: 20%; filter: brightness(var(--dusk)); }
+.awning svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* once, when the page arrives, the closed doors open a crack: they are doors */
+@media (prefers-reduced-motion: no-preference) {
+  .doors:not(.is-still) .door--panel .leaf { animation: peek 1s .7s ease-in-out; }
+  .doors:not(.is-still) .door--plane .leaf { animation: lift 1s .85s ease-in-out; }
+  .doors:not(.is-still) .door--cafe .leaf { animation: peek 1s 1s ease-in-out; }
+}
+@keyframes peek { 0%, 100% { transform: perspective(34rem) rotateY(0deg); } 45% { transform: perspective(34rem) rotateY(30deg); } }
+@keyframes lift { 0%, 100% { transform: none; } 45% { transform: translateY(-24%); } }
+@media (prefers-reduced-motion: reduce) { .leaf, .leaf::after, .frame::after { transition: none; } }
+
+/* ---------- Contact ---------- */
+
+.reach { flex: 1; padding: 1rem var(--gutter) 1.25rem; background: var(--floor); }
+.reach ul { display: flex; flex-wrap: wrap; gap: 0 1.35rem; margin: 0; padding: 0; list-style: none; }
+.reach a { display: inline-block; padding: .65rem 0; color: var(--ink); font-size: .9375rem; font-weight: 600; text-decoration-color: var(--rule-strong); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.reach a:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+/* ---------- One long wall on wide screens; upright tablets keep two floors ---------- */
+
+@media (min-width: 44rem) and (min-aspect-ratio: 1 / 1), (min-width: 72rem) {
+  .about { max-width: 64ch; font-size: 1.0625rem; }
+  .doors { --gap: clamp(1.25rem, 3vw, 3rem); --column: calc((100vw - 2 * var(--gutter) - 3 * var(--gap)) / 4); --h: min(clamp(11rem, 51svh, 36rem), calc(var(--column) * 1.5)); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .doors li::before, .doors li:nth-child(odd)::before { left: calc(var(--gap) * -1); right: 0; }
+  .doors li:first-child::before { left: calc(var(--gutter) * -1); }
+  .doors li:last-child::before { right: calc(var(--gutter) * -1); }
+  .doors li + li + li { padding-top: 0; }
+  .doors li + li + li::before { top: var(--h); }
+  .label { padding: 1rem 0 1.5rem; }
+  .label b { font-size: clamp(.95rem, 1.75vw, 1.25rem); }
+  .label span { font-size: clamp(.875rem, 1.35vw, 1rem); }
+  .hole { border-width: 9px 9px 0; }
+  .door--plane .hole { border-width: 8px; }
+  .frame::after { height: 6.5rem; }
+}
+
+/* the name and the line about you side by side, once there is room for both */
+@media (min-width: 72rem) {
+  .sign { grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; column-gap: clamp(1.5rem, 4vw, 4rem); }
+  .name { grid-column: auto; }
+  .about { max-width: 38ch; }
+  .switch { align-self: center; }
+}
