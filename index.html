@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anuj S.S Mishra | AI and cyber-risk researcher, IIM Lucknow</title>
-  <meta name="description" content="Anuj S.S Mishra is a Ph.D. scholar in Information Technology &amp; Systems at IIM Lucknow researching the cyber risks of AI, blockchain and India’s digital public infrastructure, such as UPI and the digital rupee.">
+  <meta name="description" content="Anuj S.S Mishra is a Ph.D. scholar in Information Technology &amp; Systems at IIM Lucknow researching the cyber risks of AI, blockchain and India’s digital public infrastructure. Find his research portfolio, his notes and the tools he builds here.">
   <meta name="author" content="Anuj S.S Mishra">
   <meta name="google-site-verification" content="S5r9I1R5ZBRU_1gOqnDtlgMTg4g4kTAMGTeXkt0NWqs">
   <link rel="canonical" href="https://anujssmishra.myfanverse.in/">
@@ -14,24 +14,28 @@
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Anuj S.S Mishra">
   <meta property="og:title" content="Anuj S.S Mishra, Ph.D. scholar at IIM Lucknow">
-  <meta property="og:description" content="Where AI and digital systems break, and how to fix them: research on the cyber risks of AI, blockchain systems and India’s digital public infrastructure, from UPI and the digital rupee to DigiYatra.">
+  <meta property="og:description" content="Pick a door: research portfolio, notes on AI and digital risk, a travel map maker and a café guide to Lucknow.">
   <meta property="og:url" content="https://anujssmishra.myfanverse.in/">
-  <meta property="og:image" content="https://anujssmishra.myfanverse.in/assets/img/og.jpg">
+  <meta property="og:image" content="https://anujssmishra.myfanverse.in/assets/img/og-doors.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Anuj S.S Mishra, Ph.D. scholar in Information Technology and Systems at IIM Lucknow">
+  <meta property="og:image:alt" content="Four doors in a wall under the name Anuj S.S Mishra. Anuj looks out of the first one.">
   <meta property="profile:first_name" content="Anuj">
   <meta property="profile:last_name" content="Mishra">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css">
-  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
-  <script src="assets/js/site.js" defer></script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/doors.css">
+  <script>
+    /* links to parts of the portfolio from when it was the front page, such as /#publications */
+    if (/^#(research|publications|teaching|notes|background|contact|[pwn]-)/.test(location.hash)) location.replace("/portfolio/" + location.hash);
+    try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}
+  </script>
+  <script src="/assets/js/doors.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -68,401 +72,68 @@
   </script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header class="site-head">
-    <div class="wrap head-inner">
-      <a class="brand" href="#top">Anuj S.S Mishra</a>
-      <nav class="nav" aria-label="Primary">
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
-        <ul id="nav-list" class="nav-list">
-          <li><a href="#research">Research</a></li>
-          <li><a href="#publications">Publications</a></li>
-          <li><a href="#teaching">Teaching</a></li>
-          <li><a href="#notes">Notes</a></li>
-          <li><a href="#background">Background</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li><a class="nav-cv" href="CV-PhD-ANUJ-SS-MISHRA.pdf">CV</a></li>
-        </ul>
-      </nav>
-      <button class="theme-btn" type="button" aria-label="Switch to dark theme">
-        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      </button>
-    </div>
+  <header class="sign">
+    <h1 id="name" class="name">Anuj S.S Mishra</h1>
+    <p class="about">Ph.D. scholar at IIM Lucknow. I find where AI and digital systems break, and how to fix them. Pick a door.</p>
+    <button class="switch" type="button" aria-label="Switch to dark theme"><svg viewBox="0 0 28 44" aria-hidden="true"><rect class="plate" x="1.5" y="1.5" width="25" height="41" rx="4"/><g class="rock"><path class="up" d="M7 22V11a2.5 2.5 0 0 1 2.5-2.500h9A2.5 2.5 0 0 1 21 11v11z"/><path class="down" d="M7 22h14v11a2.5 2.5 0 0 1-2.5 2.500h-9A2.5 2.5 0 0 1 7 33z"/><rect class="rocker" x="7" y="8.5" width="14" height="27" rx="2.5"/><path class="mark" d="M14 13v4"/></g></svg></button>
   </header>
 
-  <main id="main">
-    <section class="hero" id="top" aria-labelledby="name">
-      <div class="wrap hero-grid">
-        <div class="hero-text">
-          <h1 id="name" class="name">Anuj S.S Mishra</h1>
-          <p class="role">Ph.D. scholar, Information Technology &amp; Systems, Indian Institute of Management Lucknow</p>
-          <p class="statement">I find where AI and digital systems break, and how to fix them. I research the cyber risks of AI, blockchain systems and India’s digital public infrastructure, such as UPI, the digital rupee and DigiYatra.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="CV-PhD-ANUJ-SS-MISHRA.pdf">View CV <span class="btn-note">PDF</span></a>
-            <a class="btn" href="https://scholar.google.co.in/citations?user=iq7af0UAAAAJ&amp;hl=en">Google Scholar</a>
-            <a class="btn" href="https://www.linkedin.com/in/anujssmishra/">LinkedIn</a>
-            <a class="btn" href="mailto:phd23022@iiml.ac.in">Email</a>
-          </div>
-        </div>
-        <figure class="portrait">
-          <picture>
-            <source type="image/webp" srcset="assets/img/portrait-480.webp 480w, assets/img/portrait-800.webp 800w" sizes="(min-width: 52rem) 22rem, 9rem">
-            <img src="assets/img/portrait-800.jpg" width="800" height="1000" alt="Portrait of Anuj S.S Mishra wearing an AMCIS 2026 conference lanyard" fetchpriority="high">
-          </picture>
-        </figure>
-      </div>
-
-      <div class="chain-wrap">
-        <div class="wrap chain-head">
-          <h2 class="chain-title" id="chain-title">Papers and talks, 2021 to 2026</h2>
-          <p class="chain-note">Each block’s fingerprint is the SHA-256 of its record and the fingerprint before it.</p>
-        </div>
-        <div class="chain-scroll">
-          <ol class="chain" id="chain" aria-labelledby="chain-title"></ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="research" aria-labelledby="research-title">
-      <div class="wrap">
-        <h2 class="section-title" id="research-title">Research</h2>
-        <p class="lede">My work asks how AI, blockchain systems and digital public infrastructure change cyber risk, and how organizations and regulators can manage it.</p>
-        <p class="methods">I combine analytical risk models and simulation with text mining and interviews with practitioners and experts.</p>
-
-        <ul class="themes">
-          <li class="theme">
-            <h3>Artificial intelligence</h3>
-            <p>How Indian AgTech platforms use AI to win and keep farmers, AI agents in the triage of bug-bounty reports, and how banks disclose AI-related cyber risk.</p>
-            <p class="related">Work in progress</p>
-          </li>
-          <li class="theme">
-            <h3>Blockchain systems</h3>
-            <p>My dissertation asks when distributed ledgers deliver real strategic and security benefits to organizations. I also study ledgers as a tool for regulators, such as enforcing consumers’ preferences against spam calls and messages; earlier work studied a blockchain-based health-insurance claim system.</p>
-            <p class="related">Related work: <a href="#p-incis-2026">InCIS 2026</a>, <a href="#p-asiancon-2021">ASIANCON 2021</a>, <a href="#w-expresscomputer">Express Computer</a></p>
-          </li>
-          <li class="theme">
-            <h3>Digital public infrastructure</h3>
-            <p>India’s digital rails as a research setting: the digital rupee compared with UPI and card payments, how emerging economies introduce a central bank digital currency, and self-sovereign identity at scale through DigiYatra, the credential system used at Indian airports.</p>
-            <p class="related">Related work: <a href="#p-amcis-2026">AMCIS 2026</a>, <a href="#p-amcis-2025">AMCIS 2025</a>, <a href="#p-mdc-2025">MDC 2025</a>, <a href="#p-indam-2024">INDAM 2024</a>, <a href="#p-poms-2023">POMS India 2023</a>, <a href="#w-etgov">ETGovernment</a></p>
-          </li>
-          <li class="theme">
-            <h3>Cyber risk</h3>
-            <p>Utility-based risk models and simulations that compare payment systems, a qualitative framework for assessing and mitigating blockchain vulnerabilities, and a systems-theoretic (STAMP) analysis of regulatory compliance across telecom networks.</p>
-            <p class="related">Related work: <a href="#p-amcis-2025">AMCIS 2025</a>, <a href="#p-mdc-2025">MDC 2025</a>, <a href="#p-incis-2026">InCIS 2026</a>, <a href="#p-ecis-2026">JAIS workshop at ECIS 2026</a>, <a href="#w-expresscomputer">Express Computer</a></p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="publications" aria-labelledby="publications-title">
-      <div class="wrap">
-        <h2 class="section-title" id="publications-title">Publications and talks</h2>
-
-        <h3 class="group-title">Conference papers and talks</h3>
-
-        <h4 class="ledger-year">2026</h4>
-        <ol class="ledger">
-          <li class="entry" id="p-amcis-2026" data-chain data-date="2026-08-20" data-short="AMCIS" data-place="Reno">
-            <p class="entry-date">Aug</p>
-            <div class="entry-body">
-              <p class="entry-title"><a href="https://aisel.aisnet.org/amcis2026/sig_sec/sig_sec/19">Decentralizing Trust: Self-Sovereign Identity Implementation in India’s Civil Aviation Ecosystem</a></p>
-              <p class="entry-authors"><strong>Anuj S.S Mishra</strong>, Arunabha Mukhopadhyay</p>
-              <p class="entry-venue">AMCIS 2026, Reno, USA, 20–22 August 2026</p>
-              <p class="entry-links">
-                <a href="https://aisel.aisnet.org/amcis2026/sig_sec/sig_sec/19">AIS eLibrary</a>
-                <a href="https://aisel.aisnet.org/cgi/viewcontent.cgi?article=1334&amp;context=amcis2026">PDF</a>
-                <button class="link-btn" type="button" data-copy="Mishra, A. S. S., &amp; Mukhopadhyay, A. (2026). Decentralizing trust: Self-sovereign identity implementation in India’s civil aviation ecosystem. AMCIS 2026 Proceedings, 19. https://aisel.aisnet.org/amcis2026/sig_sec/sig_sec/19" data-done="Citation copied">Copy citation</button>
-              </p>
-            </div>
-            <p class="entry-status"><span class="dot dot--done" aria-hidden="true"></span>Presented</p>
-          </li>
-          <li class="entry" id="p-ecis-2026" data-chain data-date="2026-06-13" data-short="JAIS PDW" data-place="Milan">
-            <p class="entry-date">Jun</p>
-            <div class="entry-body">
-              <p class="entry-title">Systems-Theoretic Analysis of Regulatory Compliance in Telecommunications: A STAMP-Based Approach to Managing Unsolicited Commercial Communications</p>
-              <p class="entry-authors"><strong>Anuj S.S Mishra</strong>, Arunabha Mukhopadhyay, Vikas Guru</p>
-              <p class="entry-venue">JAIS Paper Development Workshop at ECIS 2026, Milan, Italy, 13 June 2026</p>
-            </div>
-            <p class="entry-status"><span class="dot dot--done" aria-hidden="true"></span>Presented</p>
-          </li>
-          <li class="entry" id="p-incis-2026" data-chain data-date="2026-03-05" data-short="InCIS" data-place="Ahmedabad">
-            <p class="entry-date">Mar</p>
-            <div class="entry-body">
-              <p class="entry-title">Blockchain Cyber Risk Assessment and Mitigation Model: A Qualitative Framework for Managing Vulnerabilities</p>
-              <p class="entry-authors"><strong>Anuj S.S Mishra</strong>, Arunabha Mukhopadhyay, Priyanka Srivastava</p>
-              <p class="entry-venue">2nd India Conference on Information Systems (InCIS 2026), IIM Ahmedabad, 5–7 March 2026</p>
-            </div>
-            <p class="entry-status"><span class="dot dot--done" aria-hidden="true"></span>Presented</p>
-          </li>
-        </ol>
-
-        <h4 class="ledger-year">2025</h4>
-        <ol class="ledger">
-          <li class="entry" id="p-amcis-2025" data-chain data-date="2025-08-14" data-short="AMCIS" data-place="Montréal">
-            <p class="entry-date">Aug</p>
-            <div class="entry-body">
-              <p class="entry-title"><a href="https://aisel.aisnet.org/amcis2025/sig_sec/sig_sec/34">Cyber Risk Challenges in UPI and CBDC</a></p>
-              <p class="entry-authors"><strong>Anuj S.S Mishra</strong>, Arunabha Mukhopadhyay</p>
-              <p class="entry-venue">AMCIS 2025, Montréal, Canada, 14–16 August 2025</p>
-              <p class="entry-links">
-                <a href="https://aisel.aisnet.org/amcis2025/sig_sec/sig_sec/34">AIS eLibrary</a>
-                <a href="https://aisel.aisnet.org/cgi/viewcontent.cgi?article=1527&amp;context=amcis2025">PDF</a>
-                <button class="link-btn" type="button" data-copy="Mishra, A. S. S., &amp; Mukhopadhyay, A. (2025). Cyber risk challenges in UPI and CBDC. AMCIS 2025 Proceedings, 34. https://aisel.aisnet.org/amcis2025/sig_sec/sig_sec/34" data-done="Citation copied">Copy citation</button>
-              </p>
-            </div>
-            <p class="entry-status"><span class="dot dot--done" aria-hidden="true"></span>In proceedings</p>
-          </li>
-          <li class="entry" id="p-mdc-2025" data-chain data-date="2025-01-30" data-short="MDC" data-place="Kharagpur">
-            <p class="entry-date">Jan</p>
-            <div class="entry-body">
-              <p class="entry-title">The Digital Rupee Dilemma: A Risky Affair or a Secure Bet?</p>
-              <p class="entry-authors"><strong>Anuj S.S Mishra</strong>, Arunabha Mukhopadhyay</p>
-              <p class="entry-venue">11th Management Doctoral Colloquium (MDC), IIT Kharagpur, 30–31 January 2025</p>
-            </div>
-            <p class="entry-status"><span class="dot dot--done" aria-hidden="true"></span>Presented</p>
-          </li>
-        </ol>
-
-        <h4 class="ledger-year">2024</h4>
-        <ol class="ledger">
-          <li class="entry" id="p-indam-2024" data-chain data-date="2024-07-09" data-short="INDAM" data-place="Shillong">
-            <p class="entry-date">Jul</p>
-            <div class="entry-body">
-              <p class="entry-title">Evolution from Traditional Currency to Digital Transactions: Delving into CBDC Acceptance</p>
-              <p class="entry-authors"><strong>Anuj S.S Mishra</strong>, Arunabha Mukhopadhyay</p>
-              <p class="entry-venue">INDAM 2024 Doctoral Colloquium, IIM Shillong, 9–11 July 2024</p>
-            </div>
-            <p class="entry-status"><span class="dot dot--done" aria-hidden="true"></span>Presented</p>
-          </li>
-        </ol>
-
-        <h4 class="ledger-year">2023</h4>
-        <ol class="ledger">
-          <li class="entry" id="p-poms-2023" data-chain data-date="2023-12-04" data-short="POMS India" data-place="Jamshedpur">
-            <p class="entry-date">Dec</p>
-            <div class="entry-body">
-              <p class="entry-title">From Cash to Code: A Text Mining Exploration of Central Bank Digital Currency Adoption</p>
-              <p class="entry-authors"><strong>Anuj S.S Mishra</strong>, Arunabha Mukhopadhyay</p>
-              <p class="entry-venue">POMS India International Conference, XLRI Jamshedpur, 4–6 December 2023</p>
-            </div>
-            <p class="entry-status"><span class="dot dot--done" aria-hidden="true"></span>Presented</p>
-          </li>
-        </ol>
-
-        <h4 class="ledger-year">2021</h4>
-        <ol class="ledger">
-          <li class="entry" id="p-asiancon-2021" data-chain data-date="2021-08-27" data-short="ASIANCON" data-place="Pune">
-            <p class="entry-date">Aug</p>
-            <div class="entry-body">
-              <p class="entry-title"><a href="https://ieeexplore.ieee.org/document/9544892">Study on Blockchain-Based Healthcare Insurance Claim System</a></p>
-              <p class="entry-authors"><strong>Anuj S.S Mishra</strong></p>
-              <p class="entry-venue">2021 Asian Conference on Innovation in Technology (ASIANCON), Pune, 27–29 August 2021</p>
-              <p class="entry-links">
-                <a href="https://ieeexplore.ieee.org/document/9544892">IEEE Xplore</a>
-                <a href="https://doi.org/10.1109/ASIANCON51346.2021.9544892">DOI</a>
-                <button class="link-btn" type="button" data-copy="Mishra, A. S. S. (2021). Study on blockchain-based healthcare insurance claim system. In 2021 Asian Conference on Innovation in Technology (ASIANCON). IEEE. https://doi.org/10.1109/ASIANCON51346.2021.9544892" data-done="Citation copied">Copy citation</button>
-              </p>
-            </div>
-            <p class="entry-status"><span class="dot dot--done" aria-hidden="true"></span>Published</p>
-          </li>
-        </ol>
-
-        <h3 class="group-title">Writing for practitioners</h3>
-        <ol class="ledger">
-          <li class="entry" id="w-etgov">
-            <p class="entry-date">2025</p>
-            <div class="entry-body">
-              <p class="entry-title"><a href="https://government.economictimes.indiatimes.com/blog/revolutionizing-payments-the-impact-of-indias-digital-rupee-on-the-future-of-transactions/121746874">India’s Digital Rupee: A blockchain based Decentralized Payment System</a></p>
-              <p class="entry-authors"><strong>Anuj S.S Mishra</strong>, Arunabha Mukhopadhyay</p>
-              <p class="entry-venue">ETGovernment, 10 June 2025</p>
-            </div>
-            <p class="entry-status"><span class="dot dot--done" aria-hidden="true"></span>Published</p>
-          </li>
-          <li class="entry" id="w-expresscomputer">
-            <p class="entry-date">2023</p>
-            <div class="entry-body">
-              <p class="entry-title"><a href="https://www.expresscomputer.in/guest-blogs/blockchain-and-iot-can-the-duo-be-the-solution-to-atm-security/99452/">Blockchain and IoT: Can the duo be the solution to ATM security?</a></p>
-              <p class="entry-authors"><strong>Anuj S.S Mishra</strong>, Arunabha Mukhopadhyay</p>
-              <p class="entry-venue">Express Computer, 13 June 2023</p>
-            </div>
-            <p class="entry-status"><span class="dot dot--done" aria-hidden="true"></span>Published</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" id="teaching" aria-labelledby="teaching-title">
-      <div class="wrap">
-        <h2 class="section-title" id="teaching-title">Teaching and service</h2>
-
-        <h3 class="group-title">Teaching</h3>
-        <p class="contact-lede">Sessions I led in courses taught by Prof. Arunabha Mukhopadhyay at IIM Lucknow.</p>
-        <ol class="ledger">
-          <li class="entry">
-            <p class="entry-date">Nov 2026</p>
-            <div class="entry-body">
-              <p class="entry-title">Hands-on blockchain and cyber-risk session</p>
-              <p class="entry-venue">EFPM (executive doctoral) participants</p>
-            </div>
-            <p class="entry-status"><span class="dot dot--done" aria-hidden="true"></span>Delivered</p>
-          </li>
-          <li class="entry">
-            <p class="entry-date">Oct 2026</p>
-            <div class="entry-body">
-              <p class="entry-title">Building an AI agent with n8n: a live demonstration</p>
-              <p class="entry-venue">A working AI-agent workflow, built and run live</p>
-            </div>
-            <p class="entry-status"><span class="dot dot--done" aria-hidden="true"></span>Delivered</p>
-          </li>
-          <li class="entry">
-            <p class="entry-date">Jul 2026</p>
-            <div class="entry-body">
-              <p class="entry-title">DigiYatra and self-sovereign identity</p>
-              <p class="entry-venue">MBA students</p>
-            </div>
-            <p class="entry-status"><span class="dot dot--done" aria-hidden="true"></span>Delivered</p>
-          </li>
-          <li class="entry">
-            <p class="entry-date">Feb 2026</p>
-            <div class="entry-body">
-              <p class="entry-title">Digital rupee adoption and expected loss, taught with a live simulator</p>
-              <p class="entry-venue">PGP (MBA) students worked with a Streamlit web app I built that models e₹ adoption and expected losses in real time.</p>
-            </div>
-            <p class="entry-status"><span class="dot dot--done" aria-hidden="true"></span>Delivered</p>
-          </li>
-        </ol>
-
-        <h3 class="group-title">Service and leadership</h3>
-        <ol class="ledger">
-          <li class="entry">
-            <p class="entry-date">Ongoing</p>
-            <div class="entry-body">
-              <p class="entry-title">Reviewer</p>
-              <p class="entry-venue">ABDC-listed information systems journals, including an ABDC A-ranked journal, and conferences: AMCIS, the Pre-ICIS SIGDSA Symposium and AIRC (IIM Lucknow)</p>
-            </div>
-            <p class="entry-status"><span class="dot dot--done" aria-hidden="true"></span>Active</p>
-          </li>
-          <li class="entry">
-            <p class="entry-date">2020–21</p>
-            <div class="entry-body">
-              <p class="entry-title">Vice-Chair, IEEE Student Branch</p>
-              <p class="entry-venue">A. P. Shah Institute of Technology, Thane</p>
-            </div>
-            <p class="entry-status"><span class="dot dot--done" aria-hidden="true"></span>Served</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" id="notes" aria-labelledby="notes-title">
-      <div class="wrap">
-        <h2 class="section-title" id="notes-title">Notes: Problem → Fix</h2>
-        <p class="contact-lede">A running public record of where AI and India's digital systems break, and how to fix them. Each entry names the system, what failed, who bears the loss, the fix and its sources.</p>
-        <ol class="ledger">
-          <li class="entry" id="n-2026-12-rbi-ai-agents">
-            <p class="entry-date">Dec 2026</p>
-            <div class="entry-body">
-              <p class="entry-title"><a href="notes/2026-12-rbi-ai-agents.html">When a bank's AI agent can act, who can stop it?</a></p>
-              <p class="entry-venue">AI, risk and trust · What the RBI's model-risk guidance of 3 December 2026 asks of AI agents, and a five-question check for any agent</p>
-            </div>
-            <p class="entry-status"><span class="dot dot--done" aria-hidden="true"></span>Published</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" id="background" aria-labelledby="background-title">
-      <div class="wrap">
-        <h2 class="section-title" id="background-title">Background</h2>
-        <div class="bg-grid">
-          <div class="bg-block">
-            <h3>Doctoral research</h3>
-            <dl class="bg-list">
-              <div><dt>Thesis proposal</dt><dd>Cyber Risk Management in Blockchain Systems: Strategic Risk Models and Organizational Security Benefits</dd></div>
-              <div><dt>Dissertation</dt><dd>Strategic Benefits of Using Blockchain Technology in Organizations</dd></div>
-              <div><dt>Committee</dt><dd>Prof. Arunabha Mukhopadhyay (advisor), Prof. Ashwini Kumar, Prof. Rajesh Aithal</dd></div>
-            </dl>
-          </div>
-          <div class="bg-block">
-            <h3>Education</h3>
-            <dl class="bg-list">
-              <div><dt>Ph.D., Information Technology &amp; Systems</dt><dd>Indian Institute of Management Lucknow, 2022 to present</dd></div>
-              <div><dt>B.E., Computer Engineering</dt><dd>A. P. Shah Institute of Technology, Thane (University of Mumbai), 2018 to 2022; first division, 79.43%</dd></div>
-            </dl>
-          </div>
-          <div class="bg-block">
-            <h3>Workshops</h3>
-            <dl class="bg-list">
-              <div><dt>Scholarship in AI Age</dt><dd>AIS India Chapter, IIM Bangalore, 22–23 January 2026</dd></div>
-              <div><dt>Summer Research Methodology Workshop 2025</dt><dd>CSITM, IIM Bangalore, 19–24 May 2025</dd></div>
-            </dl>
-          </div>
-          <div class="bg-block">
-            <h3>Honours</h3>
-            <dl class="bg-list">
-              <div><dt>GATE 2022</dt><dd>97.4 percentile among 77,257 candidates, with full marks in General Aptitude</dd></div>
-              <div><dt>JEST 2022, Computer Science</dt><dd>All India Rank 32; interview call from IISc Bengaluru</dd></div>
-              <div><dt>School olympiads</dt><dd>International Science Olympiad, international rank 980 (2014); International Informatics Olympiad, all-India rank 464 (2011); NTA Talent Search Examination, Grade A (2012)</dd></div>
-            </dl>
-          </div>
-          <div class="bg-block">
-            <h3>Certifications</h3>
-            <dl class="bg-list">
-              <div><dt>Certified Blockchain Expert</dt><dd>Blockchain Council</dd></div>
-              <div><dt>Certified Blockchain Developer</dt><dd>Blockchain Council</dd></div>
-              <div><dt>Academic Associate, Data Science and Big Data Analytics</dt><dd>Dell EMC</dd></div>
-              <div><dt>The Bits and Bytes of Computer Networking</dt><dd>Google</dd></div>
-            </dl>
-          </div>
-          <div class="bg-block">
-            <h3>Memberships and more</h3>
-            <dl class="bg-list">
-              <div><dt>Association for Information Systems</dt><dd>SIG Decision Support and Analytics; SIG Digital Innovation, Transformation and Entrepreneurship</dd></div>
-              <div><dt>IEEE</dt><dd>Member</dd></div>
-              <div><dt>Basketball</dt><dd>State-level player: Bhagalpur zone, Bihar (2014) and Mumbai zone, Maharashtra (2016)</dd></div>
-            </dl>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--last" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact-grid">
-        <div>
-          <h2 class="section-title" id="contact-title">Contact</h2>
-          <p class="contact-lede">Email is the best way to reach me about research or collaboration.</p>
-          <p class="email-line">
-            <a class="email" href="mailto:phd23022@iiml.ac.in">phd23022@iiml.ac.in</a>
-            <button class="btn btn-small" type="button" data-copy="phd23022@iiml.ac.in" data-done="Email copied">Copy email</button>
-          </p>
-        </div>
-        <div class="contact-side">
-          <ul class="contact-links">
-            <li><a href="https://scholar.google.co.in/citations?user=iq7af0UAAAAJ&amp;hl=en">Google Scholar</a></li>
-            <li><a href="https://www.linkedin.com/in/anujssmishra/">LinkedIn</a></li>
-            <li><a href="https://orcid.org/0009-0006-3647-9422">ORCID</a></li>
-            <li><a href="https://www.instagram.com/anujssmishra/">Instagram</a></li>
-            <li><a href="CV-PhD-ANUJ-SS-MISHRA.pdf">CV (PDF)</a></li>
-          </ul>
-          <address>
-            Indian Institute of Management Lucknow<br>
-            Prabandh Nagar, Off Sitapur Road<br>
-            Lucknow 226013, India
-          </address>
-        </div>
-      </div>
-    </section>
+  <main>
+    <ul class="doors">
+    <li>
+      <a class="door door--office" href="/portfolio/">
+        <span class="frame" aria-hidden="true">
+          <span class="hole">
+            <span class="room"><img src="/assets/img/door-portrait.webp" width="360" height="648" alt=""></span>
+            <span class="leaf"><svg viewBox="0 0 200 360" preserveAspectRatio="none"><path fill="#0c5a47" d="M0 0h200v360H0z"/><path fill="#073f32" d="M18 20h164v192H18z"/><image x="24" y="26" width="152" height="180" preserveAspectRatio="none" href="data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABQBQCdASoTABcAPrVGoEonI6MhsBgMAOAWiUAXZeAAFQD+XXQ48a8PgUPB4eq91hsO1wAA/t1pt83NDtY63M+W3xjA6cnvKa8B6ydZlb7/ZnwMq2zSEKpUx2p3P+xvPJTMSgd7n/eXNalHZhsJhtW7vDPC3BcubCcAAA=="/><path fill="#eaf4ef" opacity=".3" d="M24 26h152v180H24z"/><path fill="#fff" opacity=".16" d="M24 158 126 26h30L24 197z"/><path fill="#073f32" d="M24 240h152v98H24z"/><path fill="#1a7a62" d="M176 338H24l5-5h142v-88l5-5z"/><path fill="#0b5342" d="M29 245h142v88H29z"/><circle cx="180" cy="226" r="7.5" fill="#b98d3c"/><rect x="142" y="222" width="42" height="7.5" rx="3.7" fill="#e3bf70"/></svg></span>
+          </span>
+        </span>
+        <span class="label"><b>Portfolio</b> <span>Research, papers, talks and CV</span></span>
+      </a>
+    </li>
+    <li>
+      <a class="door door--panel" href="/notes/2026-12-rbi-ai-agents.html">
+        <span class="frame" aria-hidden="true">
+          <span class="hole">
+            <span class="room"><svg viewBox="0 0 200 360" preserveAspectRatio="xMidYMid slice"><path fill="#fff" d="M0 0h200v360H0z"/><g font-size="32" font-weight="740" letter-spacing="-.8" fill="#16201c"><text x="20" y="62">When a</text><text x="20" y="97">bank’s AI</text><text x="20" y="132">agent can</text><text x="20" y="167">act, who</text><text x="20" y="202">can stop</text><text x="20" y="237">it?</text></g><path stroke="#c9d5ce" stroke-width="5" d="M20 268h150M20 284h158M20 300h134M20 316h152M20 332h96"/></svg></span>
+            <span class="leaf"><svg viewBox="0 0 200 360" preserveAspectRatio="none"><path fill="var(--door)" d="M0 0h200v360H0z"/><path opacity=".2" d="M24 26h68l-5 5h-58v126l-5 5z"/><path fill="#fff" opacity=".42" d="M92 162h-68l5-5h58v-126l5-5z"/><path opacity=".05" d="M29 31h58v126h-58z"/><path opacity=".2" d="M108 26h68l-5 5h-58v126l-5 5z"/><path fill="#fff" opacity=".42" d="M176 162h-68l5-5h58v-126l5-5z"/><path opacity=".05" d="M113 31h58v126h-58z"/><path opacity=".2" d="M24 234h68l-5 5h-58v92l-5 5z"/><path fill="#fff" opacity=".42" d="M92 336h-68l5-5h58v-92l5-5z"/><path opacity=".05" d="M29 239h58v92h-58z"/><path opacity=".2" d="M108 234h68l-5 5h-58v92l-5 5z"/><path fill="#fff" opacity=".42" d="M176 336h-68l5-5h58v-92l5-5z"/><path opacity=".05" d="M113 239h58v92h-58z"/><rect x="46" y="184" width="108" height="27" rx="4" fill="#a87a28"/><rect x="47" y="184" width="106" height="24" rx="4" fill="#d9b05c"/><rect x="54" y="191" width="92" height="11" rx="3" fill="#33240a"/><g transform="rotate(-3 100 197)"><path fill="#7a5207" opacity=".28" d="M69 197h70v64H69z"/><path fill="#fff" d="M66 196h68v60H66z"/><path stroke="#93a59c" stroke-width="3.5" d="M75 214h36M75 225h50M75 236h44"/></g><circle cx="180" cy="198" r="9" fill="#8a5f17"/><circle cx="179" cy="196" r="7.5" fill="#e9cc8b"/></svg></span>
+          </span>
+        </span>
+        <span class="label"><b>Notes</b> <span>Latest: who can stop a bank’s AI agent?</span></span>
+      </a>
+    </li>
+    <li>
+      <a class="door door--plane" href="/travel-map/">
+        <span class="frame" aria-hidden="true">
+          <span class="hole">
+            <span class="room"><img src="/assets/img/door-earth.webp" width="480" height="864" alt=""></span>
+            <span class="leaf"><svg viewBox="0 0 200 360" preserveAspectRatio="none"><path fill="#e8ecf1" fill-rule="evenodd" d="M0 0h200v360H0zM86 58a28 28 0 0 0-28 28v44a28 28 0 0 0 28 28h28a28 28 0 0 0 28-28V86a28 28 0 0 0-28-28z"/><rect x="11" y="11" width="178" height="338" rx="26" fill="none" stroke="#c3ccd6" stroke-width="2"/><path fill="#d23b14" d="M0 196h200v19H0z"/><path fill="#ffc445" d="M0 219h200v7H0z"/><rect x="54.5" y="54.5" width="91" height="107" rx="31" fill="none" stroke="#f8fafc" stroke-width="7"/><rect x="58" y="58" width="84" height="100" rx="28" fill="none" stroke="#8c9aa9" stroke-width="2"/><rect x="58" y="250" width="84" height="42" rx="11" fill="#c7d0da"/><path fill="#aab6c2" d="M69 250h62a11 11 0 0 1 11 11v3a11 11 0 0 0-11-11H69a11 11 0 0 0-11 11v-3a11 11 0 0 1 11-11z"/><rect x="68" y="266" width="62" height="11" rx="5.5" fill="#66768a"/><circle cx="79" cy="271.5" r="9" fill="#4c5b6e"/></svg></span>
+          </span>
+        </span>
+        <span class="label"><b>Travel map maker</b> <span>Turn your trips into an animated map</span></span>
+      </a>
+    </li>
+    <li>
+      <a class="door door--cafe" href="https://myfanverse.in/">
+        <span class="frame" aria-hidden="true">
+          <span class="hole">
+            <span class="room"><svg viewBox="0 0 200 360" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="glow"><stop offset="0" stop-color="#fff6d8"/><stop offset=".45" stop-color="#ffe3a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient></defs><path fill="#e9a955" d="M0 0h200v360H0z"/><circle cx="62" cy="100" r="66" fill="url(#glow)"/><circle cx="146" cy="128" r="60" fill="url(#glow)"/><path stroke="#2c1c14" stroke-width="2.5" d="M62 0v72M146 0v100"/><path fill="#2c1c14" d="M52 72h20l12 24H40zM136 100h20l12 24h-44z"/><path fill="#fff6d8" d="M53 96h18a9 7 0 0 1-18 0zM137 124h18a9 7 0 0 1-18 0z"/><path fill="#46535a" d="M22 176h72v7H22z"/><path fill="#dfe5e6" d="M18 183h80v51H18z"/><path fill="#b7c2c5" d="M18 183h80v15H18z"/><circle cx="58" cy="190.5" r="5" fill="#fff" stroke="#46535a" stroke-width="2"/><path fill="#46535a" d="M30 204h16v7H30zM70 204h16v7H70zM22 206h9v4h-9zM86 206h9v4h-9zM24 228h68v6H24z"/><path fill="#fff" d="M32 217h12v11H32zM72 217h12v11H72z"/><path fill="#8d5531" d="M0 234h200v12H0z"/><path fill="#5a3422" d="M0 246h200v114H0z"/><path fill="#fff" d="M126 208h42v9a16 16 0 0 1-16 16h-10a16 16 0 0 1-16-16z"/><path fill="none" stroke="#fff" stroke-width="4" d="M168 212h4a6.5 6.5 0 0 1 0 13h-6"/><path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85" d="M141 200c-5-6 5-9 0-16M153 200c-5-6 5-9 0-16"/></svg></span>
+            <span class="leaf"><svg viewBox="0 0 200 360" preserveAspectRatio="none"><path fill="#7d2f28" fill-rule="evenodd" d="M0 0h200v360H0zM22 24v250h156V24z"/><path fill="#5b1f1a" d="M22 24h156v5H27v245h-5z"/><path fill="#a5493f" d="M178 274H22v-3h153V24h3z"/><path fill="#fff" opacity=".1" d="M27 29h148v242H27z"/><path fill="#fff" opacity=".2" d="M27 214 146 29h20L27 246z"/><path fill="#5b1f1a" d="M34 292h132v48H34z"/><path fill="#8b3830" d="M38 296h124v40H38z"/><rect x="183" y="140" width="9" height="86" rx="4.5" fill="#e3bf70"/><path stroke="#2c1c14" stroke-width="2.5" fill="none" d="M100 108 70 140M100 108l30 32"/><circle cx="100" cy="108" r="4" fill="#2c1c14"/><rect x="54" y="139" width="92" height="44" rx="5" fill="#fffaf0" stroke="#2c1c14" stroke-width="2.5"/><text x="100" y="169" text-anchor="middle" font-size="25" font-weight="720" fill="#2c1c14">Open</text></svg></span>
+          </span><span class="awning"><svg viewBox="0 0 252 72" preserveAspectRatio="none"><path fill="#000" opacity=".22" d="M22 50h208v22H22z"/><path fill="#7d2f28" d="M10.0 0h33.1L36.0 44v7a18.0 18.0 0 0 1-36.0 0v-7z"/><path fill="#fff3df" d="M43.1 0h33.1L72.0 44v7a18.0 18.0 0 0 1-36.0 0v-7z"/><path fill="#7d2f28" d="M76.3 0h33.1L108.0 44v7a18.0 18.0 0 0 1-36.0 0v-7z"/><path fill="#fff3df" d="M109.4 0h33.1L144.0 44v7a18.0 18.0 0 0 1-36.0 0v-7z"/><path fill="#7d2f28" d="M142.6 0h33.1L180.0 44v7a18.0 18.0 0 0 1-36.0 0v-7z"/><path fill="#fff3df" d="M175.7 0h33.1L216.0 44v7a18.0 18.0 0 0 1-36.0 0v-7z"/><path fill="#7d2f28" d="M208.9 0h33.1L252.0 44v7a18.0 18.0 0 0 1-36.0 0v-7z"/><path fill="#000" opacity=".12" d="M0 44h252v3H0z"/></svg></span>
+        </span>
+        <span class="label"><b>Café discovery</b> <span>Cafés in Lucknow by area, mood and budget</span></span>
+      </a>
+    </li>
+    </ul>
   </main>
 
-  <footer class="site-foot">
-    <div class="wrap foot-inner">
-      <p>© 2026 Anuj S.S Mishra</p>
-      <p>Last updated 10 December 2026</p>
-    </div>
+  <footer class="reach">
+    <ul>
+      <li><a href="https://www.linkedin.com/in/anujssmishra/">LinkedIn</a></li>
+      <li><a href="https://scholar.google.co.in/citations?user=iq7af0UAAAAJ&amp;hl=en">Google Scholar</a></li>
+      <li><a href="https://www.instagram.com/anujssmishra/">Instagram</a></li>
+      <li><a href="mailto:phd23022@iiml.ac.in">Email</a></li>
+    </ul>
   </footer>
-
-  <p class="sr-only" aria-live="polite" id="live"></p>
 </body>
 </html>
