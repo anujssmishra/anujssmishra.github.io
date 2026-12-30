@@ -89,7 +89,7 @@ body {
 .name {
   grid-column: 1 / -1;
   margin: 0;
-  font-size: clamp(1.25rem, 8.35vw, 4.75rem);
+  font-size: clamp(1.25rem, 9.6vw, 4.75rem);
   font-weight: 760;
   font-stretch: 125%;
   line-height: .98;
@@ -125,8 +125,11 @@ body {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  --h: clamp(9.75rem, 25.5svh, 20rem);
+  --n: 4;                                            /* doors side by side on a wide screen */
   --gap: clamp(1rem, 5vw, 2rem);
+  --column: calc((100vw - 2 * var(--gutter) - (var(--n) - 1) * var(--gap)) / var(--n));
+  --h: clamp(9.75rem, 25.5svh, 20rem);
+  --lower: clamp(1.1rem, 3.6svh, 2.5rem);            /* the wall above a second row of doors */
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0;
@@ -139,18 +142,30 @@ body {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: var(--h) calc(var(--gutter) * -1) 0;
+  inset: var(--h) -100vw 0;
   border-top: 2px solid var(--line);
   background: var(--floor);
 }
-.doors li:nth-child(odd)::before { right: calc(var(--gap) * -1); }
-.doors li + li + li { padding-top: clamp(1.1rem, 3.6svh, 2.5rem); }
-.doors li + li + li::before { top: calc(var(--h) + clamp(1.1rem, 3.6svh, 2.5rem)); }
+.doors li:nth-child(n + 3) { padding-top: var(--lower); }
+.doors li:nth-child(n + 3)::before { top: calc(var(--h) + var(--lower)); }
+
+/* three doors or fewer stand side by side on phones too */
+.doors:where(:has(> :nth-child(3):last-child)) { --n: 3; }
+.doors:where(:has(> :nth-child(2):last-child)) { --n: 2; }
+.doors:where(:has(> :nth-child(3):last-child)) {
+  --gap: clamp(.6rem, 3.6vw, 1.75rem);
+  --h: min(calc(var(--column) / .575), 46svh);
+  --lower: 0rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-top: clamp(.6rem, 3.4svh, 3rem);
+}
 
 .door { position: relative; display: block; height: 100%; color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .label { position: relative; display: block; padding: .7rem 0 1.1rem; }
 .label b { display: block; font-size: clamp(.95rem, 4.3vw, 1.0625rem); font-weight: 720; font-stretch: 112%; line-height: 1.2; letter-spacing: -.01em; }
 .label span { display: block; max-width: 24ch; margin-top: .2rem; color: var(--muted); font-size: .875rem; line-height: 1.32; text-wrap: pretty; }
+.doors:where(:has(> :nth-child(3):last-child)) .label b { font-size: clamp(.8125rem, 3.95vw, 1.25rem); }
+.doors:where(:has(> :nth-child(3):last-child)) .label span { font-size: clamp(.8125rem, 2.1vw, 1rem); text-wrap: wrap; }
 .door:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
 
 .frame { position: relative; display: block; width: calc(var(--h) * .575); height: var(--h); perspective: 34rem; }
@@ -223,7 +238,7 @@ body {
 /* ---------- Contact ---------- */
 
 .reach { flex: 1; padding: 1rem var(--gutter) 1.25rem; background: var(--floor); }
-.reach ul { display: flex; flex-wrap: wrap; gap: 0 1.35rem; margin: 0; padding: 0; list-style: none; }
+.reach ul { display: flex; flex-wrap: wrap; gap: 0 clamp(.7rem, 3.5vw, 1.35rem); margin: 0; padding: 0; list-style: none; }
 .reach a { display: inline-block; padding: .65rem 0; color: var(--ink); font-size: .9375rem; font-weight: 600; text-decoration-color: var(--rule-strong); text-decoration-thickness: 1px; text-underline-offset: .22em; }
 .reach a:hover { color: var(--accent); text-decoration-color: currentColor; }
 
@@ -231,15 +246,10 @@ body {
 
 @media (min-width: 44rem) and (min-aspect-ratio: 1 / 1), (min-width: 72rem) {
   .about { max-width: 64ch; font-size: 1.0625rem; }
-  .doors { --gap: clamp(1.25rem, 3vw, 3rem); --column: calc((100vw - 2 * var(--gutter) - 3 * var(--gap)) / 4); --h: min(clamp(11rem, 51svh, 36rem), calc(var(--column) * 1.5)); grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .doors li::before, .doors li:nth-child(odd)::before { left: calc(var(--gap) * -1); right: 0; }
-  .doors li:first-child::before { left: calc(var(--gutter) * -1); }
-  .doors li:last-child::before { right: calc(var(--gutter) * -1); }
-  .doors li + li + li { padding-top: 0; }
-  .doors li + li + li::before { top: var(--h); }
+  .doors { --gap: clamp(1.25rem, 3vw, 3rem); --h: min(clamp(11rem, 51svh, 36rem), calc(var(--column) * 1.5)); --lower: 0rem; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); padding-top: .6rem; }
   .label { padding: 1rem 0 1.5rem; }
-  .label b { font-size: clamp(.95rem, 1.75vw, 1.25rem); }
-  .label span { font-size: clamp(.875rem, 1.35vw, 1rem); }
+  .doors .label b { font-size: clamp(.95rem, 1.75vw, 1.25rem); }
+  .doors .label span { font-size: clamp(.875rem, 1.35vw, 1rem); }
   .hole { border-width: 9px 9px 0; }
   .door--plane .hole { border-width: 8px; }
   .frame::after { height: 6.5rem; }

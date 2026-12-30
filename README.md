@@ -29,8 +29,9 @@ Each door is one `<li>` in the list of doors in `index.html`: a link, the drawin
 
 - **Change where a door leads, or its text:** edit the `href` and the `label` in that `<li>`.
 - **New note:** point the Notes door at it, and change "Latest: …" and the words behind the door.
-- **Add a door:** copy the Notes `<li>` (`door--panel`). Change the link, the text and what is in `room`, and give the door its own colour with `style="--door: #2f6f8f"` on the link. An even number of doors looks best on phones, where they stand two by two. Wide screens put four on one wall; for more, change `repeat(4, …)` in `doors.css`.
-- **Remove a door:** delete its `<li>`.
+- **Add a door:** copy the Notes `<li>` (`door--panel`). Change the link, the text and what is in `room`, and give the door its own colour with `style="--door: #2f6f8f"` on the link. Up to three doors stand side by side on phones; four stand two by two. Wide screens put up to four on one wall; for more, change `--n: 4` in `doors.css`.
+- **Remove a door:** delete its `<li>`. The rest move up by themselves.
+- **Bring the café door back:** it is kept in `door-source/cafe.html`. Paste it back in before `</ul>`.
 
 Old links to parts of the portfolio, such as `/#publications`, are sent on to `/portfolio/#publications` by the short script in the `<head>`. The daily check looks for `id="name"` on the front page, so keep it on the heading.
 
