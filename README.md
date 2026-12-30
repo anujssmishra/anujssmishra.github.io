@@ -3,36 +3,48 @@
 Personal website of Anuj S.S Mishra, Ph.D. scholar in Information Technology & Systems at IIM Lucknow.
 Live at **https://anujssmishra.myfanverse.in** (GitHub Pages, custom domain set in `CNAME`).
 
-The front page is a wall with a door for each part of the site; the research portfolio is behind the first one, at `/portfolio/`. There is no build step: plain HTML, a stylesheet and a small script for each of the two pages.
+The front page is a short intro and then one large picture and button for each part of the site: an object floating in a pool of water. The research portfolio is at `/portfolio/`. There is no build step: plain HTML, a stylesheet and a small script for each of the two pages.
 
 ## Files
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The front page: name, one line about you, the doors and the contact links |
-| `assets/css/doors.css`, `assets/js/doors.js` | The front page's styles and script (light switch, doors that open) |
+| `index.html` | The front page: your intro, the links and the contact links |
+| `assets/css/liquid.css`, `assets/js/liquid.js` | The front page's styles, and the script that draws its water (and runs the light switch) |
+| `front-source/` | The drawings behind two of the front page's pictures: the papers and the stop button. The globe comes from the travel map maker |
 | `portfolio/index.html` | The research portfolio: all of its content |
 | `assets/css/site.css` | The portfolio's styles, colours (light and dark), layout |
 | `assets/js/site.js` | The portfolio's theme toggle, mobile menu, copy buttons, and the papers-and-talks chain in the header area |
 | `assets/fonts/` | Self-hosted Archivo and IBM Plex Mono (SIL Open Font License) |
-| `assets/img/` | Portrait crops (a background-blurred head-and-shoulders crop, Dec 2026), the pictures behind the doors (`door-portrait.webp`, `door-earth.webp`), and the social-sharing images (`og-doors.jpg` for the front page, `og.jpg` for the portfolio) |
+| `assets/img/` | Portrait crops (a background-blurred head-and-shoulders crop, Dec 2026), the front page's pictures (`me.webp`, and `float-….webp`, one for each link), still water for browsers that cannot draw it (`water-day.webp`, `water-night.webp`), and the social-sharing images (`og-front.jpg` for the front page, `og.jpg` for the portfolio) |
 | `assets/video/` | The videos in the notes. Each one is three files with the note's name: the video (`.mp4`), its still picture (`.jpg`) and its captions (`.vtt`) |
 | `CV-PhD-ANUJ-SS-MISHRA.pdf` | The CV that every "CV" link opens: a two-page CV built from the portfolio's content. Replace this file to update it; keep the name |
 | `.github/workflows/uptime.yml` | A daily check that the site is up. If it is down, it opens a "Website is down" issue, which GitHub emails to you, and it closes that issue when the site is back. It can also be run by hand from the Actions tab |
-| `travel-map/` | The travel map maker at `/travel-map/`: a page where anyone can turn their trips into an animated map and save it as a video. It has its own styles, scripts and pictures, and uses nothing from the rest of the site. The front page has a door to it. To remove it, delete this folder and its door |
+| `travel-map/` | The travel map maker at `/travel-map/`: a page where anyone can turn their trips into an animated map and save it as a video. It has its own styles, scripts and pictures, and uses nothing from the rest of the site. The front page links to it. To remove it, delete this folder and its link |
 | `404.html`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Site plumbing |
 
 The `google-site-verification` tag in the `<head>` of `index.html` keeps the site verified in Google Search Console. Leave it in place.
 
-## The doors
+## The links on the front page
 
-Each door is one `<li>` in the list of doors in `index.html`: a link, the drawing of the door, what is behind it, and its two lines of text.
+Each link is one `<li>` in the list of links in `index.html`:
 
-- **Change where a door leads, or its text:** edit the `href` and the `label` in that `<li>`.
-- **New note:** point the Notes door at it, and change "Latest: …" and the words behind the door.
-- **Add a door:** copy the Notes `<li>` (`door--panel`). Change the link, the text and what is in `room`, and give the door its own colour with `style="--door: #2f6f8f"` on the link. Up to three doors stand side by side on phones; four stand two by two. Wide screens put up to four on one wall; for more, change `--n: 4` in `doors.css`.
-- **Remove a door:** delete its `<li>`. The rest move up by themselves.
-- **Bring the café door back:** it is kept in `door-source/cafe.html`. Paste it back in before `</ul>`.
+```html
+<li>
+  <a class="card" href="https://example.com/">
+    <span class="thumb" data-pool><img src="/assets/img/float-example.webp" width="1200" height="750" alt=""></span>
+    <b class="title">Name of the link</b>
+    <span class="line">One short line about it</span>
+    <span class="button">Open it</span>
+  </a>
+</li>
+```
+
+- **Add a link:** copy a block like this one and change its address, picture, title, line and button. The layout fits itself to any number: one column on phones, two on tablets, three on laptops, and the last row always fills the width. The water draws itself under every `data-pool`.
+- **Its picture:** one object on a transparent background, 1200 × 750 pixels, saved in `assets/img/`; it floats in the pool. A photo works too: add `class="photo"` to its `<img>` and it fills the pool. With no picture, delete the `<img>` and the pool stays empty.
+- **New note:** point the Notes link at it and change "Latest: …".
+- **Remove a link:** delete its `<li>`.
+- **Bring the café link back:** use the block above with `https://myfanverse.in/`, "Café discovery", "Cafés in Lucknow by area, mood and budget" and "Find a café".
 
 Old links to parts of the portfolio, such as `/#publications`, are sent on to `/portfolio/#publications` by the short script in the `<head>`. The daily check looks for `id="name"` on the front page, so keep it on the heading.
 

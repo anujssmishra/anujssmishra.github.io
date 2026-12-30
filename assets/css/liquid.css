@@ -1,0 +1,193 @@
+/* Anuj S.S Mishra: the front page. A short intro, then each link as one object floating in a pool of water,
+   with a button. The page itself stays plain. The water is drawn by liquid.js on one canvas behind the page;
+   without it (an old phone, no script) the pools are still, and everything else is the same. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-var-latin.woff2") format("woff2-variations"), url("../fonts/archivo-var-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-stretch: 100% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Day and night ---------- */
+
+:root {
+  color-scheme: light;
+  --page: #f3f6f4;
+  --ink: #111c18;
+  --muted: #52625b;
+  --pool: #e0e9e6;
+  --still: url("../img/water-day.webp");
+  --button: #111c18;
+  --on-button: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0b100e;
+    --ink: #e9f1ed;
+    --muted: #9fb1a9;
+    --pool: #13201c;
+    --still: url("../img/water-night.webp");
+    --button: #e6efeb;
+    --on-button: #0d1613;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b100e;
+  --ink: #e9f1ed;
+  --muted: #9fb1a9;
+  --pool: #13201c;
+  --still: url("../img/water-night.webp");
+  --button: #e6efeb;
+  --on-button: #0d1613;
+}
+
+/* ---------- Page ---------- */
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--page); }
+body {
+  --gutter: clamp(1.125rem, 5vw, 3.5rem);
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  overflow-x: hidden;
+  overflow-x: clip;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+.water { position: absolute; z-index: 0; top: 0; left: 0; display: none; pointer-events: none; }
+.gl .water { display: block; }
+
+.page {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  gap: 1.75rem;
+  width: min(100% - 2 * var(--gutter), 77.5rem);
+  margin: 0 auto;
+  padding: 1.375rem 0 1.75rem;
+}
+.page ul { margin: 0; padding: 0; list-style: none; }
+.page a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: .5rem; }
+
+/* ---------- Brief intro ---------- */
+
+.me { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; align-items: center; padding-right: 2.5rem; }
+.face { display: block; width: 4.25rem; height: 4.25rem; border-radius: 54% 46% 51% 49% / 49% 52% 48% 51%; object-fit: cover; }
+.name { margin: 0; font-size: clamp(1.5rem, 7.1vw, 2rem); font-weight: 620; font-stretch: 104%; line-height: 1.04; letter-spacing: -.028em; text-wrap: balance; }
+.about { grid-column: 1 / -1; max-width: 38ch; margin: .9rem -2.5rem 0 0; color: var(--muted); font-size: 1.125rem; line-height: 1.42; text-wrap: balance; }
+.theme { position: absolute; top: -.35rem; right: -.65rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; }
+.theme svg { width: 1.3125rem; height: 1.3125rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sun { display: none; }
+:root[data-theme="dark"] .sun { display: block; }
+:root[data-theme="dark"] .moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sun { display: block; }
+  :root:not([data-theme="light"]) .moon { display: none; }
+}
+
+/* ---------- The links ---------- */
+
+/* six thin columns: a link takes six (phone), three (tablet) or two (laptop), and the last row always fills the width */
+.links { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2.5rem clamp(1.25rem, 2.2vw, 2rem); }
+.links li { grid-column: span 6; container-type: inline-size; display: grid; }
+.card { display: grid; grid-template-rows: auto auto 1fr auto; justify-items: start; }
+.thumb { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: 1.75rem; background: var(--pool); }
+.flat .thumb { background: var(--still) center / cover var(--pool); }
+.gl .thumb { background: none; }
+.thumb img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+.thumb .photo { object-fit: cover; border-radius: inherit; }
+.title { margin-top: 1rem; font-size: 1.3125rem; font-weight: 620; font-stretch: 103%; line-height: 1.2; letter-spacing: -.015em; }
+.line { margin-top: .15rem; color: var(--muted); line-height: 1.38; text-wrap: pretty; }
+.button {
+  display: grid;
+  place-items: center;
+  min-height: 2.875rem;
+  margin-top: .95rem;
+  padding: .25rem 1.375rem;
+  border-radius: 1.4375rem;
+  background: var(--button);
+  color: var(--on-button);
+  font-size: 1rem;
+  font-weight: 580;
+}
+.card:focus-visible { outline-offset: 8px; border-radius: 1.75rem; }
+
+/* ---------- Contact ---------- */
+
+.reach { display: flex; flex-wrap: wrap; gap: 0 clamp(.75rem, 3.6vw, 1.375rem); }
+.reach a { display: grid; place-items: center; min-height: 2.75rem; color: var(--muted); font-size: clamp(.9375rem, 4vw, 1rem); }
+@media (hover: hover) { .reach a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; } }
+
+/* ---------- Tablets and phones on their side: two across ---------- */
+
+@media (min-width: 40rem) {
+  .page { gap: 2.25rem; padding: 2rem 0 1.5rem; }
+  .me { grid-template-rows: 1fr auto auto 1fr; column-gap: 1.375rem; padding-right: 3.5rem; }
+  .face { grid-row: 1 / -1; width: 5.5rem; height: 5.5rem; }
+  .name { grid-row: 2; font-size: clamp(2rem, 3.3vw, 2.875rem); }
+  .about { grid-column: 2; grid-row: 3; max-width: none; margin: .35rem 0 0; }
+  .theme { top: 0; right: -.65rem; }
+  .links li { grid-column: span 3; }
+  .links li:nth-child(odd):last-child { grid-column: span 6; container-name: row; }
+}
+
+@media (min-width: 40rem) and (max-width: 63.99rem) and (max-height: 30rem) {      /* a phone on its side */
+  .page { gap: 1.25rem; padding-top: 1.125rem; }
+  .face { width: 4.25rem; height: 4.25rem; }
+  .thumb { aspect-ratio: auto; height: 9.25rem; }
+}
+
+/* ---------- Laptops and larger: three across, everything on one screen ---------- */
+
+@media (min-width: 64rem) {
+  .thumb { border-radius: 2rem; }
+  .links li, .links li:nth-child(odd):last-child { grid-column: span 2; container-name: none; }
+  .links li:nth-child(3n+1):nth-last-child(2), .links li:nth-child(3n+2):last-child { grid-column: span 3; }
+  .links li:nth-child(3n+1):last-child { grid-column: span 6; container-name: row; }
+  .links li:first-child:nth-last-child(4), .links li:first-child:nth-last-child(4) ~ li { grid-column: span 3; container-name: none; }
+  .links:has(> :nth-child(3):last-child) .thumb { max-height: max(10.5rem, calc(100vh - 24.5rem)); max-height: max(10.5rem, calc(100svh - 24.5rem)); }      /* three links: all on one screen */
+}
+@media (min-width: 64rem) and (max-height: 45rem) {
+  .page { gap: 1.625rem; padding: 1.25rem 0 .75rem; }
+  .face { width: 4.75rem; height: 4.75rem; }
+}
+
+/* a link with a whole row to itself: picture on the left, words on the right */
+@container row (min-width: 34rem) {
+  .card { grid-template: "t a" 1fr "t b" auto "t c" auto "t d" 1fr / minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(1.25rem, 2.2vw, 2rem); }
+  .thumb { grid-row: 1 / -1; }
+  .title { grid-row: 2; margin-top: 0; }
+  .line { grid-row: 3; }
+  .button { grid-row: 4; align-self: start; }
+}
+
+/* very large screens: the whole page grows with the screen */
+@media (min-width: 125rem) and (min-height: 62rem) { html { font-size: max(100%, min(.9vw, 1.72vh)); } }
+
+/* ---------- Motion: things float, a little ---------- */
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .card:hover .button { transform: scale(1.045); } }
+@media (prefers-reduced-motion: no-preference) {
+  .thumb img:not(.photo) { animation: float 6.5s ease-in-out infinite alternate; }
+  li:nth-child(2n) .thumb img { animation-duration: 7.6s; animation-delay: -3s; }
+  li:nth-child(3n) .thumb img { animation-duration: 8.4s; animation-delay: -5s; }
+  .open .thumb { animation: surface .6s calc(.14s + var(--i, 0) * .09s) ease-out backwards; }
+  .button { transition: transform .5s cubic-bezier(.3, 1.9, .5, 1); }
+  .card:active .button { transform: scale(.96); transition-duration: .12s; }
+}
+@keyframes float { from { transform: translate3d(0, -.7%, 0) rotate(-.5deg); } to { transform: translate3d(0, 1.5%, 0) rotate(.7deg); } }
+@keyframes surface { from { opacity: 0; } }
